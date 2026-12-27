@@ -1,0 +1,66 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Unexpected local Windows directory
+/Microsoft/
+
+# IDEs and editors
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local.properties
+application-local.properties
+application-local.yml
+application-local.yaml
+
+# Angular / Node.js
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.angular/
+/frontend/coverage/
+/frontend/out-tsc/
+/frontend/.cache/
+/frontend/.npm/
+/frontend/.eslintcache
+/frontend/www/
+*.tsbuildinfo
+
+# Java / Spring Boot
+*.class
+/backend/target/
+/backend/build/
+/backend/out/
+/backend/.gradle/
+/backend/.kotlin/
+
+# Local infrastructure data
+/infra/data/
+/infra/postgres-data/
+
+# Temporary files
+*.tmp
+*.bak

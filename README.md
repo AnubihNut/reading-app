@@ -36,6 +36,18 @@ See [technical architecture](docs/03-technical-architecture.md) for details.
 - [UI/UX direction](docs/05-ui-ux-design.md)
 - [Roadmap](docs/06-roadmap.md)
 - [Initial backlog](docs/07-backlog.md)
+- [Development conventions](docs/08-development-conventions.md)
+
+## Repository structure
+
+- `frontend/` — Angular and TypeScript web application, with an Ionic and
+  Capacitor path for mobile packaging.
+- `backend/` — Spring Boot REST API and domain logic.
+- `infra/` — local infrastructure and deployment configuration.
+- `docs/` — product, design, architecture, planning, and engineering guides.
+
+See the [development conventions](docs/08-development-conventions.md) for
+branching, commit, pull request, naming, and formatting defaults.
 
 ## Development status
 
