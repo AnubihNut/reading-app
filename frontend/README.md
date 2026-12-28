@@ -38,3 +38,10 @@ Use `npm run format` to format project files. Set a local API base URL in
 `src/environments/environment.ts`; production builds use
 `src/environments/environment.production.ts`. Do not put secrets in frontend
 environment files because browser bundles are public.
+
+### Windows PowerShell
+
+If PowerShell blocks `npm.ps1` because script execution is disabled, use
+`npm.cmd` in place of `npm`, for example `npm.cmd install` or
+`npm.cmd run lint`. This does not require changing the PowerShell execution
+policy.
