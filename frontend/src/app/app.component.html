@@ -13,7 +13,6 @@
             class="navigation-link"
             [routerLink]="item.path"
             routerLinkActive="is-active"
-            ariaCurrentWhenActive="page"
             [routerLinkActiveOptions]="{ exact: true }"
             [attr.aria-label]="item.label"
           >
@@ -43,7 +42,6 @@
           class="mobile-navigation-link"
           [routerLink]="item.path"
           routerLinkActive="is-active"
-          ariaCurrentWhenActive="page"
           [routerLinkActiveOptions]="{ exact: true }"
           [attr.aria-label]="item.label"
         >
