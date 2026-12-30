@@ -36,6 +36,7 @@ pnpm-debug.log*
 application-local.properties
 application-local.yml
 application-local.yaml
+!/backend/src/main/resources/application-local.yml
 
 # Angular / Node.js
 /frontend/node_modules/
@@ -52,6 +53,7 @@ application-local.yaml
 # Java / Spring Boot
 *.class
 /backend/target/
+/backend/.mvn/wrapper/dists/
 /backend/build/
 /backend/out/
 /backend/.gradle/
