@@ -53,6 +53,7 @@ application-local.yaml
 # Java / Spring Boot
 *.class
 /backend/target/
+/backend/.mvn/wrapper/dists/
 /backend/build/
 /backend/out/
 /backend/.gradle/
