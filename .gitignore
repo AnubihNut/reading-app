@@ -36,6 +36,7 @@ pnpm-debug.log*
 application-local.properties
 application-local.yml
 application-local.yaml
+!/backend/src/main/resources/application-local.yml
 
 # Angular / Node.js
 /frontend/node_modules/

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+MAVEN_VERSION=3.9.12
+MAVEN_HOME="${HOME}/.m2/wrapper/dists/apache-maven-${MAVEN_VERSION}"
+MAVEN_BIN="${MAVEN_HOME}/apache-maven-${MAVEN_VERSION}/bin/mvn"
+if [ ! -x "$MAVEN_BIN" ]; then
+  echo "Maven ${MAVEN_VERSION} is not cached. Run mvnw.cmd on Windows or install the Maven distribution from the wrapper URL." >&2
+  exit 1
+fi
+exec "$MAVEN_BIN" "$@"
