@@ -6,7 +6,7 @@ import org.springframework.test.context.ActiveProfiles;
 
 @SpringBootTest
 @ActiveProfiles("test")
-class ReadingAppApplicationTests {
+class ReadingAppApplicationTests extends PostgresTestContainerSupport {
 
     @Test
     void contextLoads() {
