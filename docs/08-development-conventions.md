@@ -101,3 +101,62 @@ when context about the change is useful.
 The root `.editorconfig` defines shared whitespace and line-ending defaults.
 Language-specific formatters and linters will be selected in the relevant
 bootstrap issues.
+
+## Continuous integration
+
+The `CI` workflow in `.github/workflows/ci.yml` runs on pushes to `main`, pull
+requests targeting `main`, and manual dispatch from the Actions tab. Newer runs
+for the same branch or pull request cancel obsolete runs. The workflow token
+has read-only `contents` permission.
+
+The independent `Frontend` and `Backend` jobs run on `ubuntu-latest` with a
+20-minute timeout. Frontend uses Node.js 24.24.0 and npm 11.21.3, installs from
+the lockfile with `npm ci`, then runs lint, formatting checks, non-watch tests,
+and the production build. Backend uses Temurin Java 21 and the Maven Wrapper to
+run `./mvnw --batch-mode clean verify`. Neither job requires Docker or
+PostgreSQL. Failures in any command fail its job.
+
+To inspect a failed run, open the repository's **Actions** tab, choose the CI
+run, select the failed job, and expand the failed step's log. Check the tool
+version and the first error in that step before rerunning. Feature-branch pushes
+do not trigger CI; open a pull request targeting `main` or use **Run workflow**
+for a manual run.
+
+### Local validation
+
+Use Node.js 24.24.0 and npm 11.21.3 for frontend checks. From PowerShell:
+
+```powershell
+Set-Location frontend
+node --version
+npm --version
+npm ci
+npm run lint
+npm run format:check
+npm run test -- --watch=false
+npm run build
+```
+
+The Angular unit-test builder uses Vitest. `--watch=false` and the workflow's
+`CI=true` environment make the test command non-interactive.
+
+For the backend on Linux or macOS:
+
+```bash
+cd backend
+./mvnw --batch-mode clean verify
+```
+
+On Windows PowerShell, use the Windows wrapper:
+
+```powershell
+Set-Location backend
+.\mvnw.cmd --batch-mode clean verify
+```
+
+### Branch protection check names
+
+If branch protection is configured later, select these required status checks:
+
+- `CI / Frontend`
+- `CI / Backend`
