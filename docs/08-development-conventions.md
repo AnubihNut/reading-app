@@ -113,8 +113,11 @@ The independent `Frontend` and `Backend` jobs run on `ubuntu-latest` with a
 20-minute timeout. Frontend uses Node.js 24.24.0 and npm 11.21.3, installs from
 the lockfile with `npm ci`, then runs lint, formatting checks, non-watch tests,
 and the production build. Backend uses Temurin Java 21 and the Maven Wrapper to
-run `./mvnw --batch-mode clean verify`. Neither job requires Docker or
-PostgreSQL. Failures in any command fail its job.
+run `./mvnw --batch-mode clean verify`. Backend verification starts an isolated
+PostgreSQL 17.12 Testcontainers database, so it requires a working Docker Engine
+on the runner and for local backend verification. The GitHub-hosted Ubuntu
+runner provides Docker; no PostgreSQL service or workflow change is needed.
+Failures in any command fail its job.
 
 To inspect a failed run, open the repository's **Actions** tab, choose the CI
 run, select the failed job, and expand the failed step's log. Check the tool
